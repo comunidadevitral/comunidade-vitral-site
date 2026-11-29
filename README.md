@@ -93,6 +93,18 @@ start index.html  # Windows
 
 Não é necessário instalar dependências ou rodar um servidor de desenvolvimento. (Se desejar, pode usar `python3 -m http.server` ou qualquer servidor estático simples.)
 
+**Antes de cada push**, rode a verificação de consistência:
+
+```bash
+./scripts/verify.sh
+```
+
+Se quiser que o gate rode automaticamente, instale o hook local (não versionado) com:
+
+```bash
+./scripts/setup.sh
+```
+
 ---
 
 ## 🤝 Como contribuir
