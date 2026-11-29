@@ -26,17 +26,17 @@
   --font-serif: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-sans: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
-  --h1: clamp(2rem, 4.6vw, 3.4rem);
-  --h2: clamp(1.5rem, 3vw, 2.2rem);
-  --h3: clamp(1.15rem, 2vw, 1.4rem);
-  --body: clamp(1rem, 1.4vw, 1.125rem);
-  --small: 0.875rem;
-  --label: 0.72rem;
+  --h1: clamp(2.1rem, 5vw, 3.6rem);
+  --h2: clamp(1.6rem, 3.4vw, 2.4rem);
+  --h3: clamp(1.2rem, 2.2vw, 1.5rem);
+  --body: clamp(1.02rem, 1.5vw, 1.15rem);
+  --small: 0.9rem;
+  --label: 0.74rem;
 
-  --radius: 8px;
+  --radius: 10px;
   --radius-pill: 999px;
-  --space: clamp(1.1rem, 3vw, 2.2rem);
-  --section: clamp(3rem, 7vw, 6rem);
+  --space: clamp(1.25rem, 3.4vw, 2.5rem);
+  --section: clamp(3.25rem, 8vw, 6.5rem);
 
   --maxw: 1120px;
   --bp-mobile: 760px;
