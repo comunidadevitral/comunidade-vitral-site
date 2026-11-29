@@ -26,24 +26,27 @@ Entendemos que o calor de Rio Preto não é só climático: é a temperatura do 
 
 ---
 
-## SEÇÃO 3: NOSSOS 3 EIXOS DE ATUAÇÃO NA CIDADE
+## SEÇÃO 3: NOSSO MODO DE SERVIR A CIDADE
 
 ### Título (H2)
-Como servimos a nossa cidade na prática[cite: 8, 9].
+Como nos engajamos com a nossa cidade
+
+### Texto
+Neste momento, não temos campanhas ou causas sociais em andamento. Quando surge uma necessidade concreta, servimos de forma direta e em parceria com iniciativas sérias da cidade.
 
 ### Cards de Conteúdo
 
-#### Card 1: Fé no Cotidiano (O Trabalho e o Dia a Dia)
+#### Card 1: Presença no cotidiano
 * **Subtítulo**: A igreja no seu ambiente.
-* **Texto**: Acreditamos que o seu trabalho, sua universidade, seu bairro e seu lar são o seu primeiro campo de missão[cite: 8, 9]. Servir a cidade começa ao ser um bom profissional, um vizinho generoso e alguém que escuta com paciência no trânsito ou no escritório[cite: 1, 3, 9].
+* **Texto**: Acreditamos que o seu trabalho, sua universidade, seu bairro e seu lar são o seu primeiro campo de missão. Servir a cidade começa ao ser um bom profissional, um vizinho generoso e alguém que escuta com paciência no trânsito ou no escritório.
 
-#### Card 2: Diaconia e Cuidado Social
+#### Card 2: Diaconia e cuidado concreto
 * **Subtítulo**: Mão na massa pela compaixão.
-* **Texto**: A Diaconia da Vitral atua diretamente no socorro às famílias vulneráveis e no apoio a iniciativas locais que promovem dignidade humana, alimento e acolhimento em São José do Rio Preto[cite: 8, 9].
+* **Texto**: Quando há uma necessidade concreta, a Diaconia da Vitral se mobiliza para o socorro a famílias vulneráveis e para apoiar iniciativas locais que promovem dignidade humana, alimento e acolhimento em São José do Rio Preto.
 
-#### Card 3: Hospitalidade Urbana e Diálogo
+#### Card 3: Hospitalidade urbana e diálogo
 * **Subtítulo**: Pontes, não muros.
-* **Texto**: Criamos espaços de conversa sincera, arte, cultura e acolhimento para quem desconfia de religião ou traz dúvidas profundas[cite: 1, 9]. Queremos construir pontes de diálogo com a cidade, não muros de julgamento[cite: 1].
+* **Texto**: Criamos espaços de conversa sincera, arte, cultura e acolhimento para quem desconfia de religião ou traz dúvidas profundas. Queremos construir pontes de diálogo com a cidade, não muros de julgamento.
 
 ---
 
@@ -74,15 +77,15 @@ Todas as nossas ações sociais, arrecadações e investimentos no serviço à c
 ## SEÇÃO 6: PERGUNTAS FREQUENTES (FAQ MISSIONAL)
 
 ### Título (H2)
-Dúvidas sobre nossas causas na cidade.
+Dúvidas sobre como servimos a cidade.
 
 ### Lista de Perguntas e Respostas
 
 #### 1. Preciso ser membro da Vitral para participar das ações sociais?
-Não! Se você tem o desejo no coração de servir a cidade de São José do Rio Preto e ajudar o próximo, você é super bem-vindo para somar com a gente, independentemente do seu histórico religioso[cite: 1, 9].
+Não! Se você tem o desejo no coração de servir a cidade de São José do Rio Preto e ajudar o próximo, você é super bem-vindo para somar com a gente, independentemente do seu histórico religioso.
 
 #### 2. Como posso apoiar ou participar dos projetos sociais?
-Você pode participar doando seu tempo, seus dons nos times de serviço ou contribuindo com doações pontuais de mantimentos e recursos geridos pela nossa Diaconia[cite: 4, 8].
+Você pode participar doando seu tempo, seus dons nos times de serviço ou contribuindo com doações pontuais de mantimentos e recursos geridos pela nossa Diaconia.
 
 #### 3. Vocês têm parceria com ONGs ou projetos da cidade?
 Sim. Acreditamos que cooperar é melhor do que competir. Sempre que possível, somamos forças com iniciativas sérias que já fazem um trabalho bonito de transformação social em Rio Preto.

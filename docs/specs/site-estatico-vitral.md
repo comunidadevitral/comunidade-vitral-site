@@ -8,7 +8,7 @@ O site estático da Comunidade Vitral apresenta o conteúdo institucional da igr
 
 ### Requirement: Estrutura de 9 páginas com conteúdo preservado
 
-O site DEVE (MUST) publicar 9 páginas + 404: HOME (`index.html`), Quem Somos (`quem-somos.html`), No Que Cremos (`no-que-cremos.html`), A Jornada & Trilha de Novos (`jornada.html`), O Grande Banquete (`grande-banquete.html`), Encontros & PGs (`encontros-e-pgs.html`), Crianças & Família (`criancas-e-familia.html`), Causas & Cidade (`causas-e-cidade.html`) e Contato (`contato.html`). O conteúdo de cada página DEVE (MUST) seguir a fonte da verdade em `docs/conteudo/novo/*.md` (a Home em `docs/conteudo/homepage.md`). Os dados institucionais DEVEM (MUST) estar corretos e visíveis no rodapé e na página de contato: telefone 17 99619-5302, e-mail contato@comunidadevitral.com.br, endereço "Avenida Sebastião Tavares da Silva, 1191 - Jardim Vista Alegre, São José do Rio Preto - SP - CEP 15061-660", CNPJ 49.075.286/0001-63, PIX financeiro@comunidadevitral.com.br e banco Itaú Ag 8299.
+O site DEVE (MUST) publicar 10 páginas + 404: HOME (`index.html`), Quem Somos (`quem-somos.html`), No Que Cremos (`no-que-cremos.html`), A Jornada & Trilha de Novos (`jornada.html`), O Grande Banquete (`grande-banquete.html`), Encontros & PGs (`encontros-e-pgs.html`), Crianças & Família (`criancas-e-familia.html`), Causas & Cidade (`causas-e-cidade.html`), Como Contribuir (`como-contribuir.html`) e Visite-nos (`contato.html`). O conteúdo de cada página DEVE (MUST) seguir a fonte da verdade em `docs/conteudo/novo/*.md` (a Home em `docs/conteudo/homepage.md`). Os dados institucionais DEVEM (MUST) estar corretos e visíveis no rodapé e na página de contato: telefone 17 99619-5302, e-mail contato@comunidadevitral.com.br, endereço "Avenida Sebastião Tavares da Silva, 1191 - Jardim Vista Alegre, São José do Rio Preto - SP - CEP 15061-660", CNPJ 49.075.286/0001-63, PIX financeiro@comunidadevitral.com.br e banco Itaú Ag 8299.
 
 #### Scenario: Visualizar dados de contato na HOME
 - **WHEN** o usuário acessa a página inicial
@@ -60,7 +60,7 @@ O site DEVE (MUST) oferecer canais de contato direto: WhatsApp institucional (`h
 
 ### Requirement: Navegação entre as páginas
 
-O site DEVE (MUST) exibir um cabeçalho fixo com o logotipo e o menu de navegação com as 9 páginas: Home, Quem Somos, No Que Cremos, Jornada, Grande Banquete, Encontros & PGs, Crianças & Família, Causas & Cidade e Contato. Todos os links internos DEVM (MUST) usar caminhos relativos para funcionar no subpath do GitHub Pages. Em telas estreitas (≤760px), o menu DEVE (MUST) abrir como drawer em tela cheia com os links empilhados, alvos de toque de no mínimo 48px de altura, fechamento por tecla Esc, clique fora ou seleção de link, trava da rolagem do fundo enquanto aberto e devolução do foco ao botão Menu ao fechar; o botão toggle DEVE (MUST) manter `aria-expanded` e `aria-controls`.
+O site DEVE (MUST) exibir um cabeçalho fixo com o logotipo e o menu de navegação com as 10 páginas: Home, Quem Somos, No Que Cremos, Jornada, Grande Banquete, Encontros & PGs, Crianças & Família, Causas & Cidade, Como Contribuir e Visite-nos. Todos os links internos DEVM (MUST) usar caminhos relativos para funcionar no subpath do GitHub Pages. Em telas estreitas (breakpoint do drawer em 1100px), o menu DEVE (MUST) abrir como drawer em tela cheia com os links empilhados, alvos de toque de no mínimo 48px de altura, fechamento por tecla Esc, clique fora ou seleção de link, trava da rolagem do fundo enquanto aberto e devolução do foco ao botão Menu ao fechar; o botão toggle DEVE (MUST) manter `aria-expanded` e `aria-controls`.
 
 #### Scenario: Navegar do menu principal
 - **WHEN** o usuário clica em "Quem Somos" no menu
@@ -78,9 +78,29 @@ O site DEVE (MUST) exibir um cabeçalho fixo com o logotipo e o menu de navegaç
 - **WHEN** o drawer está aberto e o usuário pressiona Esc
 - **THEN** o drawer fecha, a rolagem do fundo é restaurada e o foco retorna ao botão Menu
 
+### Requirement: Página Como Contribuir
+
+O site DEVE (MUST) publicar a página `como-contribuir.html` descrevendo a contribuição financeira como expressão de gratidão e adoração, com tom acolhedor e sem constrangimento. A página DEVE (MUST) apresentar os princípios (alegria e gratidão, condição financeira, regularidade, compromisso com a comunidade), as formas de contribuir (urna nas reuniões, PIX `financeiro@comunidadevitral.com.br`, Banco Itaú Ag 8299 C/C 24420-5) e os dados institucionais (CNPJ 49.075.286/0001-63). A página NÃO DEVE (MUST NOT) incluir fluxo de pagamento por cartão/gateway externo (ASAAS). O conteúdo DEVE (MUST) seguir `docs/conteudo/novo/como_contribuir.md`, sem emojis.
+
+#### Scenario: Entender como contribuir
+- **WHEN** o usuário acessa `como-contribuir.html`
+- **THEN** encontra os princípios, as formas (urna, PIX, banco) e os dados institucionais, em tom acolhedor
+
+#### Scenario: Localizar a página no menu
+- **WHEN** o usuário navega pelo menu em qualquer página
+- **THEN** encontra o item "Como Contribuir" após "Causas & Cidade"
+
+### Requirement: Causas & Cidade como postura de serviço
+
+A página `causas-e-cidade.html` DEVE (MUST) comunicar o modo de servir da Vitral (diaconia, parcerias, transparência e governança) em vez de listar ações sociais em andamento. A página NÃO DEVE (MUST NOT) afirmar que existem causas/projetos ativos no momento, nem inventar números, projetos ou depoimentos. A fonte da verdade `docs/conteudo/novo/cidade.md` DEVE (MUST) refletir essa postura.
+
+#### Scenario: Ler a página Causas & Cidade
+- **WHEN** o usuário acessa `causas-e-cidade.html`
+- **THEN** entende a postura da Vitral de servir a cidade (diaconia, parcerias, transparência), sem prometer causas em andamento
+
 ### Requirement: SEO e metadados por página
 
-Cada página DEVE (MUST) ter `<title>`, `<meta name="description">`, URL canônica, Open Graph (og:title, og:description, og:image, og:type, og:url), `twitter:card` e o idioma `lang="pt-BR"`. O site DEVE (MUST) incluir `sitemap.xml` (com as 8 URLs), `robots.txt`, `favicon.svg`, `assets/og-image.png` (1200x630) e, na HOME, o schema.org JSON-LD `Church` com `address`, `telephone` e `email`.
+Cada página DEVE (MUST) ter `<title>`, `<meta name="description">`, URL canônica, Open Graph (og:title, og:description, og:image, og:type, og:url), `twitter:card` e o idioma `lang="pt-BR"`. O site DEVE (MUST) incluir `sitemap.xml` (com as 9 URLs de conteúdo), `robots.txt`, `favicon.svg`, `assets/og-image.png` (1200x630) e, na HOME, o schema.org JSON-LD `Church` com `address`, `telephone` e `email`.
 
 #### Scenario: Inspecionar metadados da HOME
 - **WHEN** o usuário inspeciona o `<head>` da página inicial
@@ -88,7 +108,7 @@ Cada página DEVE (MUST) ter `<title>`, `<meta name="description">`, URL canôni
 
 #### Scenario: Consultar o sitemap
 - **WHEN** um crawler acessa `/sitemap.xml`
-- **THEN** as 8 URLs canônicas do site são listadas
+- **THEN** as 9 URLs canônicas de conteúdo do site são listadas
 
 ### Requirement: Performance de mídia
 

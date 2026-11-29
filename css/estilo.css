@@ -631,7 +631,7 @@
 /* Header drawer — ativa o menu hambúrguer antes que os itens estourem o header
    (com 9 itens o menu horizontal só cabe a partir de ~1000px; breakpoint do
    conteúdo permanece em 760px). */
-@media (max-width: 1024px) {
+@media (max-width: 1100px) {
   .nav-toggle {
     display: block;
   }
