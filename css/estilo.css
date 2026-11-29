@@ -158,6 +158,15 @@
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
+  justify-content: center;
+}
+
+.concluding-cta {
+  margin-top: 2rem;
+}
+
+.concluding-cta .hero-cta {
+  margin-top: 1.5rem;
 }
 
 .hero-meta {
