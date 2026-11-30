@@ -140,7 +140,7 @@ Este projeto está licenciado sob a [Licença MIT](LICENSE) – veja o arquivo `
 
 - **E-mail**: contato@comunidadevitral.com.br
 - **WhatsApp**: https://wa.me/5517996195302
-- **Endereço**: Avenida Sebastião Tavares da Silva, 1191 - Jardim Vista Alegre, São José do Rio Preto - SP - CEP 15061-660
+- **Endereço**: Rua Armando Cazari, 397 - Residencial e Empresarial Áscolo Martin, São José do Rio Preto - SP - CEP 15063-176
 - **Redes sociais**:
   - Instagram: @comunidadevitral
   - YouTube: Canal Comunidade Vitral

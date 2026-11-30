@@ -28,7 +28,7 @@ Na Vitral, a gente cuida de cada detalhe para que sua única preocupação seja 
 A resposta é simples: **a roupa que te deixa confortável[cite: 9].** Do jeans e camiseta ao vestido ou bermuda. Ninguém vai te julgar pela sua aparência, estilo ou escolha de roupas[cite: 1, 9].
 
 #### 2. Onde estacionar e como chegar?
-Nosso salão fica localizado na região Leste de São José do Rio Preto[cite: 9]. Há facilidade de estacionamento nas imediações e na rua do espaço, com vias tranquilas para desembarque.
+Nosso salão fica localizado em São José do Rio Preto[cite: 9]. Há facilidade de estacionamento nas imediações e na rua do espaço, com vias tranquilas para desembarque.
 
 #### 3. Chegue antes para tomar um café com a gente
 Nosso time de Acolhimento te espera **30 minutos antes do Encontro** com um café quentinho, água e um sorriso sincero[cite: 4, 9]. É o momento perfeito para desacelerar e trocar uma ideia leve sem compromisso[cite: 9].
@@ -47,7 +47,7 @@ Suas crianças são super bem-vindas[cite: 9]! Elas começam o Encontro no salã
 Endereço e horários dos Encontros.
 
 ### Bloco de Informações Práticas
-* 📍 **Endereço**: [Inserir Endereço Completo do Salão da Vitral na Região Leste - São José do Rio Preto / SP][cite: 9]
+* 📍 **Endereço**: Rua Armando Cazari, 397 - Residencial e Empresarial Áscolo Martin, São José do Rio Preto / SP - CEP 15063-176[cite: 9]
 * ⏰ **Horários**:
   * **Encontro Presencial**: Domingos, às [Inserir Horário]
   * **Café de Acolhida**: 30 minutos antes de cada celebração[cite: 9]
@@ -55,7 +55,6 @@ Endereço e horários dos Encontros.
 
 ### Botões de Navegação
 * **[Botão Principal - Primary]**: Abrir no Google Maps
-* **[Botão Secundário - Secondary]**: Abrir no Waze
 
 ---
 

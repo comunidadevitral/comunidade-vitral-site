@@ -8,7 +8,7 @@ O site estático da Comunidade Vitral apresenta o conteúdo institucional da igr
 
 ### Requirement: Estrutura de 9 páginas com conteúdo preservado
 
-O site DEVE (MUST) publicar 10 páginas + 404: HOME (`index.html`), Quem Somos (`quem-somos.html`), No Que Cremos (`no-que-cremos.html`), A Jornada & Trilha de Novos (`jornada.html`), O Grande Banquete (`grande-banquete.html`), Encontros & PGs (`encontros-e-pgs.html`), Crianças & Família (`criancas-e-familia.html`), Causas & Cidade (`causas-e-cidade.html`), Como Contribuir (`como-contribuir.html`) e Visite-nos (`contato.html`). O conteúdo de cada página DEVE (MUST) seguir a fonte da verdade em `docs/conteudo/novo/*.md` (a Home em `docs/conteudo/homepage.md`). Os dados institucionais DEVEM (MUST) estar corretos e visíveis no rodapé e na página de contato: telefone 17 99619-5302, e-mail contato@comunidadevitral.com.br, endereço "Avenida Sebastião Tavares da Silva, 1191 - Jardim Vista Alegre, São José do Rio Preto - SP - CEP 15061-660", CNPJ 49.075.286/0001-63, PIX financeiro@comunidadevitral.com.br e banco Itaú Ag 8299.
+O site DEVE (MUST) publicar 10 páginas + 404: HOME (`index.html`), Quem Somos (`quem-somos.html`), No Que Cremos (`no-que-cremos.html`), A Jornada & Trilha de Novos (`jornada.html`), O Grande Banquete (`grande-banquete.html`), Encontros & PGs (`encontros-e-pgs.html`), Crianças & Família (`criancas-e-familia.html`), Causas & Cidade (`causas-e-cidade.html`), Como Contribuir (`como-contribuir.html`) e Visite-nos (`contato.html`). O conteúdo de cada página DEVE (MUST) seguir a fonte da verdade em `docs/conteudo/novo/*.md` (a Home em `docs/conteudo/homepage.md`). Os dados institucionais DEVEM (MUST) estar corretos e visíveis no rodapé e na página de contato: telefone 17 99619-5302, e-mail contato@comunidadevitral.com.br, endereço "Rua Armando Cazari, 397 - Residencial e Empresarial Áscolo Martin, São José do Rio Preto - SP - CEP 15063-176", CNPJ 49.075.286/0001-63, PIX financeiro@comunidadevitral.com.br e banco Itaú Ag 8299.
 
 #### Scenario: Visualizar dados de contato na HOME
 - **WHEN** o usuário acessa a página inicial
@@ -120,11 +120,11 @@ O site DEVE (MUST) servir fotografias no formato WebP mantendo as dimensões ori
 
 ### Requirement: Localização prática na HOME
 
-A HOME DEVE (MUST) apresentar, na seção de convite, um bloco prático "onde e quando" com o horário dos Encontros (domingos às 10h), o endereço da comunidade e botões diretos de rota — "Traçar rota no Google Maps" (`google.com/maps`) e "Abrir no Waze" (`waze.com/ul`) — abrindo em nova aba com `rel="noopener"`.
+A HOME DEVE (MUST) apresentar, na seção de convite, um bloco prático "onde e quando" com o horário dos Encontros (domingos às 10h), o endereço da comunidade e botão direto de rota — "Traçar rota no Google Maps" (`google.com/maps`) — abrindo em nova aba com `rel="noopener"`.
 
 #### Scenario: Traçar rota até o Encontro
-- **WHEN** o visitante clica em "Traçar rota no Google Maps" ou "Abrir no Waze"
-- **THEN** uma nova aba abre o aplicativo correspondente apontando para Avenida Sebastião Tavares da Silva, 1191, São José do Rio Preto - SP
+- **WHEN** o visitante clica em "Traçar rota no Google Maps"
+- **THEN** uma nova aba abre o aplicativo apontando para Rua Armando Cazari, 397, São José do Rio Preto - SP
 
 ### Requirement: Acessibilidade e responsividade
 

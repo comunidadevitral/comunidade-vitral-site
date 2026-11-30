@@ -8,7 +8,7 @@ context: |
   encontros-e-pgs, grande-banquete, criancas-e-familia, causas-e-cidade, contato).
   Fonte da verdade do conteúdo: docs/conteudo/novo/*.md; a Home em docs/conteudo/homepage.md.
   Conteúdo institucional preservado verbatim: telefone 17 99619-5302, e-mail contato@comunidadevitral.com.br,
-  endereço Avenida Sebastião Tavares da Silva 1191, CEP 15061-660, CNPJ 49.075.286/0001-63, PIX financeiro@comunidadevitral.com.br,
+  endereço Rua Armando Cazari 397, CEP 15063-176, CNPJ 49.075.286/0001-63, PIX financeiro@comunidadevitral.com.br,
   WhatsApp institucional https://wa.me/5517996195302.
   Design system "Marca Nova" em css/tokens.css (verde petróleo #005f6b + sálvia #94a69a, gemas safira/esmeralda/âmbar/rubi; Montserrat).
   Header e footer são repetidos em todas as páginas — alterar exige atualizar todas.

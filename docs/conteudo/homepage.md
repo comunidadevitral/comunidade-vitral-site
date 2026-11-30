@@ -100,7 +100,7 @@ Sua primeira visita sem frio na barriga.
 
 ### Lista de Orientações
 * **O que vestir**: Venha com a roupa que te deixa confortável. Do jeans e camiseta ao que você preferir.
-* **Onde estacionar e como chegar**: Nosso espaço na Região Leste tem fácil acesso e recepção pronta para te acolher.
+* **Onde estacionar e como chegar**: Nosso espaço em São José do Rio Preto tem fácil acesso e recepção pronta para te acolher.
 * **Chegue para o café**: Sempre temos um café quentinho te esperando antes e depois do nosso Encontro.
 * **Suas crianças são bem-vindas**: Aqui, as crianças não são o "futuro da igreja" — elas são a igreja hoje. Elas participam, têm um espaço dedicado e aprendem sobre Jesus em uma linguagem que entendem.
 * **Sem pressões**: Você não será forçado a se levantar, falar no microfone ou assinar nada. Sente-se, respire e aproveite o momento.
@@ -132,7 +132,7 @@ A Vitral é uma comunidade vibrante e acolhedora, com um alicerce histórico e t
 * **Texto**: Venha tomar um café conosco neste domingo.
 
 ### Informações de Contato e Endereço
-* **Endereço**: [Inserir Endereço Completo do Salão da Vitral em SJRP]
+* **Endereço**: Rua Armando Cazari, 397 - Residencial e Empresarial Áscolo Martin, São José do Rio Preto - SP - CEP 15063-176
 * **Horários**: Domingos, às [Inserir Horário]
 * **Canais Diretos**: WhatsApp Acolhimento | E-mail de Contato
 * **Redes Sociais**: Instagram (`@comunidadevitral`) | YouTube | Spotify (Sermões)
