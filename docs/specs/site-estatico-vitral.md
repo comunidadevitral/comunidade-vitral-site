@@ -120,11 +120,11 @@ O site DEVE (MUST) servir fotografias no formato WebP mantendo as dimensões ori
 
 ### Requirement: Localização prática na HOME
 
-A HOME DEVE (MUST) apresentar, na seção de convite, um bloco prático "onde e quando" com o horário dos Encontros (domingos às 10h), o endereço da comunidade e botão direto de rota — "Traçar rota no Google Maps" (`google.com/maps`) — abrindo em nova aba com `rel="noopener"`.
+A HOME DEVE (MUST) apresentar, na seção de convite, um bloco prático "onde e quando" com o horário dos Encontros (domingos às 10h), o endereço da comunidade e botão direto de rota — "Traçar rota no Google Maps" (`https://maps.app.goo.gl/cJVkq4qGwdvSQR2h8`) — abrindo em nova aba com `rel="noopener"`.
 
 #### Scenario: Traçar rota até o Encontro
 - **WHEN** o visitante clica em "Traçar rota no Google Maps"
-- **THEN** uma nova aba abre o aplicativo apontando para Rua Armando Cazari, 397, São José do Rio Preto - SP
+- **THEN** uma nova aba abre o aplicativo apontando para Rua Armando Cazari, 397, São José do Rio Preto - SP (link: https://maps.app.goo.gl/cJVkq4qGwdvSQR2h8)
 
 ### Requirement: Acessibilidade e responsividade
 
