@@ -865,6 +865,7 @@ body.home .hero-meta a:hover {
     cursor: pointer;
     padding: 8px 12px;
     border-radius: var(--radius);
+    white-space: nowrap;
   }
 
   .nav-dropdown-trigger:hover {
