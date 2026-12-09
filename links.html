@@ -49,7 +49,7 @@
     <section class="links-section" aria-labelledby="devocional-titulo">
       <h2 id="devocional-titulo" class="links-section-title">Vida devocional diária</h2>
       <div class="links-list">
-        <details class="link-card link-card--expands-plain">
+        <details class="link-card link-card--expands-plain" name="linkbio-items">
           <summary>
             <span class="link-card-title">App da Bíblia — YouVersion</span>
           </summary>
@@ -59,7 +59,7 @@
             <a class="link-btn link-btn-primary" href="https://www.bible.com/organizations/79172d03-a943-4051-aebf-285b525546f1" target="_blank" rel="noopener">Quero baixar o app</a>
           </div>
         </details>
-        <details class="link-card link-card--expands-plain">
+        <details class="link-card link-card--expands-plain" name="linkbio-items">
           <summary>
             <span class="link-card-title">App Lectio 365</span>
           </summary>
@@ -69,7 +69,7 @@
             <a class="link-btn link-btn-primary" href="https://lectio365.com/pt-br/o-aplicativo/" target="_blank" rel="noopener">Quero baixar o app</a>
           </div>
         </details>
-        <details class="link-card link-card--expands-plain">
+        <details class="link-card link-card--expands-plain" name="linkbio-items">
           <summary>
             <span class="link-card-title">Bíblia para Crianças</span>
           </summary>
@@ -85,7 +85,7 @@
     <section class="links-section" aria-labelledby="contribuir-titulo">
       <h2 id="contribuir-titulo" class="links-section-title">Como Contribuir</h2>
       <div class="links-list">
-        <details class="link-card link-card--expands-plain">
+        <details class="link-card link-card--expands-plain" name="linkbio-items">
           <summary>
             <span class="link-card-title">Ofertas e Dízimos</span>
           </summary>
@@ -94,6 +94,7 @@
             <p>Em nossos encontros, falamos de modo simples e transparente sobre as contribuições financeiras. Para nós, contribuir faz parte de nossa fé e espiritualidade.</p>
             <p>Não contribuímos porque queremos receber algo de Deus, mas porque já recebemos dele.</p>
             <p class="info-card-key">financeiro@comunidadevitral.com.br</p>
+            <button type="button" class="btn-copy-pix" data-pix="financeiro@comunidadevitral.com.br">Copiar chave PIX</button>
             <p>Itaú — Ag. 8299 — C/C 24420-5</p>
           </div>
         </details>
@@ -103,7 +104,7 @@
     <section class="links-section" aria-labelledby="terrenos-titulo">
       <h2 id="terrenos-titulo" class="links-section-title">Campanha Terrenos</h2>
       <div class="links-list">
-        <details class="link-card link-card--expands-plain">
+        <details class="link-card link-card--expands-plain" name="linkbio-items">
           <summary>
             <span class="link-card-title">Como participar</span>
           </summary>
@@ -111,6 +112,7 @@
             <img src="assets/links/terreno.jpg" alt="" width="960" height="540">
             <p>Se você deseja ofertar para o terreno da comunidade, utilize a chave PIX:</p>
             <p class="info-card-key">terreno@comunidadevitral.com.br</p>
+            <button type="button" class="btn-copy-pix" data-pix="terreno@comunidadevitral.com.br">Copiar chave PIX</button>
           </div>
         </details>
       </div>
@@ -119,7 +121,7 @@
     <section class="links-section" aria-labelledby="torre-titulo">
       <h2 id="torre-titulo" class="links-section-title">Torre de Oração</h2>
       <div class="links-list">
-        <details class="link-card link-card--expands-plain">
+        <details class="link-card link-card--expands-plain" name="linkbio-items">
           <summary>
             <span class="link-card-title">Participar da Torre</span>
           </summary>
@@ -137,5 +139,35 @@
       <p>&copy; Comunidade Vitral</p>
     </footer>
   </main>
+
+  <script>
+    document.querySelectorAll('.btn-copy-pix').forEach(function (button) {
+      button.addEventListener('click', function () {
+        var pix = button.getAttribute('data-pix');
+        var originalText = button.textContent;
+        function feedback() {
+          button.textContent = 'Chave copiada!';
+          button.classList.add('copied');
+          setTimeout(function () {
+            button.textContent = originalText;
+            button.classList.remove('copied');
+          }, 2000);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(pix).then(feedback).catch(feedback);
+        } else {
+          var textarea = document.createElement('textarea');
+          textarea.value = pix;
+          textarea.style.position = 'fixed';
+          textarea.style.opacity = '0';
+          document.body.appendChild(textarea);
+          textarea.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(textarea);
+          feedback();
+        }
+      });
+    });
+  </script>
 </body>
 </html>

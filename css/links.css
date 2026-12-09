@@ -232,3 +232,29 @@ details[open] .card-content {
   color: var(--muted);
   font-size: var(--small);
 }
+.btn-copy-pix {
+  margin-top: 1rem;
+  width: 100%;
+  min-height: 48px;
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--sage);
+  background: var(--surface);
+  color: var(--petroleo-deep);
+  text-decoration: none;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-copy-pix:hover {
+  background: var(--sage-claro);
+}
+
+.btn-copy-pix.copied {
+  border-color: var(--petroleo);
+  background: var(--petroleo);
+  color: #fff;
+}
