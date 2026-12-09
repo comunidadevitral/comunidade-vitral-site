@@ -4,7 +4,7 @@
 .site-header {
   position: sticky;
   top: 0;
-  z-index: 60;
+  z-index: 100;
   border-bottom: 1px solid var(--border);
 }
 
@@ -23,6 +23,7 @@
   justify-content: space-between;
   gap: var(--space);
   height: 72px;
+  overflow: visible;
 }
 
 /* Ajuste: aproximar logo do menu no desktop */
@@ -32,6 +33,7 @@
   }
   .nav-menu {
     gap: 1.5rem;
+    flex-wrap: nowrap;
   }
 }
 
@@ -64,6 +66,8 @@
   list-style: none;
   margin: 0;
   padding: 0;
+  flex-wrap: nowrap;
+  position: relative;
 }
 
 .nav-menu a {
@@ -876,7 +880,7 @@ body.home .hero-meta a:hover {
     position: absolute;
     top: 100%;
     left: 0;
-    min-width: 200px;
+    min-width: 220px;
     background: #ffffff;
     border: 1px solid var(--border-nova);
     border-radius: var(--radius);
@@ -888,7 +892,7 @@ body.home .hero-meta a:hover {
     visibility: hidden;
     transform: translateY(-8px);
     transition: all 0.2s ease;
-    z-index: 60;
+    z-index: 1000;
   }
 
   .nav-dropdown-menu.open {
