@@ -15,5 +15,7 @@
 
 - The site is a static HTML/CSS/JS site with no build step.
 - Header and footer are duplicated across all HTML pages; changes require updating each file.
-- JavaScript is limited to `js/menu.js` for mobile menu toggle.
+- JavaScript is limited to `js/menu.js` for mobile menu toggle and desktop dropdown menus.
+- The navigation menu has three thematic dropdowns on desktop (>= 1024px): A Vitral, A Jornada, Vida Comunitária, plus a primary CTA button "Visite-nos" on the right.
+- Mobile menu (hamburger drawer) is unchanged and operational.
 - The `/links` page is operational by design: it does not join the main navigation and is reachable only by its directly disclosed URL (e.g. QR Code, social bio); no other site page links to it. Event registration forms are out of its permanent inventory; they join only while an event is active.

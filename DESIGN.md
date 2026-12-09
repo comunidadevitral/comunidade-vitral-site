@@ -149,6 +149,30 @@ Usado em páginas institucionais (ex.: Campanha Terrenos antiga, Torre de Oraç�
 - `.brand` (logo `logo-vitral-header.png` 44px + texto).
 - `.nav-menu` (links com `aria-current="page"` no ativo).
 - `.nav-toggle` (mobile, JS `js/menu.js`).
+- `.nav-dropdown` (desktop >= 1024px): card com título e seta (▾).
+- `.nav-dropdown-menu` (desktop): dropdown aberto por clique/teclado, com itens internos.
+- `.nav-cta` (desktop): botão CTA destacado à direita (`Visite-nos`).
+
+**Dropdown Desktop (>= 1024px):**
+- Menu em uma única linha (`flex-wrap: nowrap`).
+- `white-space: nowrap` nos itens para evitar quebra de texto.
+- Dropdowns abrem por clique ou teclado (Enter/Space).
+- Fechamento com Escape ou clique fora.
+- `aria-expanded`, `aria-haspopup="true"` nos triggers.
+- `aria-current="page"` no item ativo.
+
+**Exemplo de card dropdown:**
+```html
+<li class="nav-dropdown">
+  <button class="nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+    A Vitral <span class="dropdown-arrow">▾</span>
+  </button>
+  <ul class="nav-dropdown-menu" aria-label="A Vitral">
+    <li><a href="quem-somos.html">Quem Somos</a></li>
+    <li><a href="no-que-cremos.html">No Que Cremos</a></li>
+  </ul>
+</li>
+```
 
 **Estrutura Footer:**
 - `.site-footer` (bg `--off-black`, texto branco).
@@ -194,6 +218,8 @@ Usado em páginas institucionais (ex.: Campanha Terrenos antiga, Torre de Oraç�
 | 2024-12-09 | `/links.html` | Não usa Header/Footer institucional | Página operacional de conversão; foco 100% na ação, sem distração. |
 | 2024-12-09 | `links.css` | Classes `.link-card--expands-plain`, `.btn-copy-pix` | Componentes novos, específicos do linkbio. Devem ser promovidos ao catálogo principal se reutilizados. |
 | 2024-12-09 | Header/Footer | Duplicados em 10 arquivos HTML | Limitação técnica atual (HTML puro sem build/SSI). Documentado para futura refatoração. |
+| 2024-12-09 | Menu Desktop | 3 Dropdowns temáticos + CTA "Visite-nos" | Substitui lista linear de 10 links por estrutura hierárquica. Melhora usabilidade e navegação. |
+| 2024-12-09 | `js/menu.js` | Lógica de dropdowns desktop | Adicionada lógica de abertura/fechamento de dropdowns apenas para desktop. Mobile inalterado. |
 
 ---
 
@@ -223,6 +249,7 @@ Usado em páginas institucionais (ex.: Campanha Terrenos antiga, Torre de Oraç�
 | Versão | Data | Alterações | Autor |
 | :--- | :--- | :--- | :--- |
 | 1.0 | Dez/2024 | Criação inicial: Tokens, Componentes (Button, AccordionCard, InfoCard, Hero, Header, Footer, Social, LinkBio), Padrões UX, Exceções. | Agente + Ismael |
+| 1.1 | Dez/2024 | Menu Desktop: 3 Dropdowns temáticos (A Vitral, A Jornada, Vida Comunitária), CTA "Visite-nos", lógica JS de dropdown, CSS para desktop >= 1024px. | Agente + Ismael |
 
 ---
 

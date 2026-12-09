@@ -2,6 +2,8 @@
 
 > Novo site estático da **Comunidade Vitral** (Igreja Presbiteriana Independente Vitral), em substituição ao site Wix. Todo o site — HOME, subpáginas e 404 — usa a identidade **"Marca Nova"** (verde petróleo/verde acinzentado e Montserrat), com o emblema oficial da marca no hero e a tira de 4 cores no rodapé.
 
+---
+
 ## 📋 Sumário
 
 - [Visão geral](#visão-geral)
@@ -19,8 +21,8 @@
 Este repositório contém o código-fonte do site oficial da Comunidade Vitral, um projeto **estático** (HTML5 + CSS puro, sem build step) publicado via **GitHub Pages** (branch `homologacao`).  
 A identidade visual "Marca Nova" é aplicada uniformemente em todas as páginas, garantindo consistência e acessibilidade (WCAG 2.1 AA).
 
-**URL pública**: https://comunidadevitral.com.br  
-**Versão atual**: v3.0.1  
+**URL pública**: https://ismaelmmachado.github.io/comunidadevitral/  
+**Versão atual**: v3.1.0  
 **Branch de trabalho**: `homologacao`  
 **Branch de produção**: `main` (atualizada via push de `homologacao`)
 
@@ -30,7 +32,7 @@ A identidade visual "Marca Nova" é aplicada uniformemente em todas as páginas,
 
 - **HTML5** – estrutura semântica
 - **CSS puro** – variáveis de design em `css/tokens.css` (paleta Marca Nova)
-- **JavaScript mínimo** – `js/menu.js` (menu mobile)
+- **JavaScript mínimo** – `js/menu.js` (menu mobile e dropdowns desktop)
 - **Fonte**: Montserrat (via Google Fonts)
 - **Imagens**: formato WebP, com `loading="lazy"` onde apropriado
 - **Meta tags**: SEO, Open Graph, Twitter Cards, schema.org
@@ -42,7 +44,7 @@ A identidade visual "Marca Nova" é aplicada uniformemente em todas as páginas,
 
 ```
 .
-├── 404.html\n├── links.html
+├── 404.html
 ├── index.html
 ├── links.html
 ├── quem-somos.html
@@ -52,6 +54,7 @@ A identidade visual "Marca Nova" é aplicada uniformemente em todas as páginas,
 ├── encontros-e-pgs.html
 ├── criancas-e-familia.html
 ├── causas-e-cidade.html
+├── como-contribuir.html
 ├── contato.html
 ├── assets/
 │   ├── img/          # fotografias (WebP)
@@ -61,12 +64,16 @@ A identidade visual "Marca Nova" é aplicada uniformemente em todas as páginas,
 │   ├── base.css      # reset e utilitários
 │   └── estilo.css    # estilos específicos
 ├── js/
-│   └── menu.js       # toggle do menu mobile
+│   └── menu.js       # toggle do menu mobile e dropdowns desktop
 ├── docs/
 │   ├── conteudo/                 # fonte da verdade do conteúdo
 │   │   ├── homepage.md           # conteúdo da HOME
 │   │   └── demais páginas (markdown)
 │   ├── agents/                   # configurações de habilidades de agente (Matt Pocock)
+│   ├── adr/                      # decisões de arquitetura (ADR)
+│   │   ├── 0001-links-page-on-site.md
+│   │   ├── 0002-implementacao-linkbio-nativa.md
+│   │   └── 0003-menu-desktop-dropdowns.md
 │   ├── specs/                    # especificações spec-driven
 │   │   ├── config.yaml
 │   │   ├── marca-nova.md
@@ -74,7 +81,10 @@ A identidade visual "Marca Nova" é aplicada uniformemente em todas as páginas,
 │   └── changes/                  # histórico de mudanças (archive)
 │       └── archive/              # diretórios de changes por data
 ├── docs_old/                     # material histórico/referência (não usado em produção)
-└── .scratch/                     # issue tracker local (markdown)
+├── .scratch/                     # issue tracker local (markdown)
+├── DESIGN.md                     # design system v1.1
+├── LINKBIO-IMPLEMENTATION-LOG.md # log de implementações linkbio
+└── README.md                     # este documento
 ```
 
 ---
@@ -129,85 +139,85 @@ Se quiser que o hook rode automaticamente, instale o hook local (não versionado
 
 ---
 
-## 📄 Licença
+## 🔗 Seção Linkbio
 
-Este projeto está licenciado sob a [Licença MIT](LICENSE) – veja o arquivo `LICENSE` para mais detalhes.
+Esta seção documenta a página `/links` implementada como substituição nativa do Hopp.bio.
 
----
+**Objetivo**: Página de links nativa, substituindo o serviço externo Hopp.bio, com foco em conversão rápida e identidade visual Marca Nova.
 
-## 📞 Contato
+**Funcionalidades implementadas**:
+- Acordeão nativo (`<details name="linkbio-items">`) — apenas 1 aberto por vez
+- Botão "Copiar PIX" com feedback visual (Clipboard API + fallback)
+- Ícones sociais: Instagram, YouTube, Site
+- Seção WhatsApp última da página
+- Botão Spotify com URL direta
+- Expansão limpa (sem moldura ao abrir)
+- Botão "Copiar PIX" nas seções Como Contribuir e Campanha Terrenos
 
-- **E-mail**: contato@comunidadevitral.com.br
-- **WhatsApp**: https://wa.me/5517996195302
-- **Endereço**: Rua Armando Cazari, 397 - Residencial e Empresarial Áscolo Martin, São José do Rio Preto - SP - CEP 15063-176
-- **Redes sociais**:
-  - Instagram: @comunidadevitral
-  - YouTube: Canal Comunidade Vitral
-  - Facebook: Comunidade Vitral
-  - Spotify: show/1prjsrcxPho9otrP1VUWT4
+**Commits relevantes**:
+- `c4c0285`: ícone site via arquivo internet.png
+- `e8f8f7f`: Spotify text simplified
+- `4c310bd`: icone site com contornos pretos reais
+- `bbb4bbc`: seção WhatsApp última, reordena navegação
+- `647949a`: titulo Torre de Oração e botão atualizados
+- `d541f2b`: ícone site, texto grupo WhatsApp, botão Spotify
+- `c4660ff`: implementa pagina /links (linkbio) nativa com expansao limpa e design pílula
 
----
+**Artefatos relacionados**:
+- `links.html` — página final
+- `css/links.css` — estilos isolados
+- `assets/logos/icone-site.png` — ícone site
+- `DESIGN.md` — Design System v1.1
+- `docs/adr/0001-links-page-on-site.md` — decisão arquitetural
+- `docs/adr/0002-implementacao-linkbio-nativa.md` — implementação detalhada
+- `CONTEXT.md` — glossário atualizado
+- `scripts/verify.sh` — validação estendida
 
-*Atualizado em: $(date '+%Y-%m-%d')*
+**Validação**:
+- `./scripts/verify.sh` → TODAS AS VERIFICACOES PASSARAM
+- HTML balanceado, sem erros de links internos, og:image presente
 
----
-
-## 🗂️ Log de Implementações do Linkbio
-
-- **Versão**: v3.0.1
-- **Data**: Dez/2024
-- **Implementado por**: Agente Matt Pocock
-- **Descrição**: Página `/links.html` nativa com acordeão nativo, botão Copiar PIX, ícones Marca Nova, seção WhatsApp última, reordenação de navegação e ícone site via arquivo `internet.png`.
-- **Commits relevantes**:
-  - `c4c0285`: ícone site via arquivo internet.png
-  - `e8f8f7f`: Spotify text simplified
-  - `4c310bd`: icone site com contornos pretos reais
-  - `bbb4bbc`: seção WhatsApp última, reordena navegação
-  - `647949a`: titulo Torre de Oração e botão atualizados
-  - `d541f2b`: ícone site, texto grupo WhatsApp, botão Spotify
-  - `3195ef1`: DESIGN.md v1.0 — Design System completo do projeto
-
----
-
-## 🗂️ Histórico de Commits Recentes
-
-| Commit | Assunto |
-|--------|---------|
-| `5989fc2` | docs: add implementation log and 32px icon |
-| `c4c0285` | feat(linkbio): ícone site via arquivo internet.png |
-| `e8f8f7f` | feat(linkbutton): Spotify text simplified |
-| `4c310bd` | feat(linkbio): icone site com contornos pretos reais |
-| `badcfb9` | feat(linkbio): icone site com contornos pretos |
-| `647949a` | feat(linkbio): titulo Torre de Oração e botão atualizados |
-| `d541f2b` | ícone site, texto grupo WhatsApp, botão Spotify |
-| `c4660ff` | feat: implementa pagina /links (linkbio) nativa com expansao limpa e design pílula |
+**Branch**: `homologacao` (GitHub Pages)
+**Versão**: v3.1.0
 
 ---
 
-## 🗂️ Histórico de Commits (Visualização)
+## 🔗 Seção Menu Desktop
 
-```
-5989fc2 feat(linkbio): add implementation log and 32px icon
-c4c0285 feat(linkbio): ícone site via arquivo internet.png
-e8f8f7f feat(linkbutton): Spotify text simplified
-4c310bd feat(linkbio): icone site com contornos pretos reais
-badcfb9 feat(linkbio): icone site com contornos pretos
-647949a feat(linkbio): titulo Torre de Oração e botão atualizados
-d541f2b ícone site, texto grupo WhatsApp, botão Spotify
-3195ef1 docs: cria DESIGN.md v1.0 — Design System completo do projeto
-```
+Esta seção documenta o menu de navegação principal com dropdowns temáticos implementado nas 11 páginas institucionais.
 
----
+**Objetivo**: Substituir a lista linear de 10 links por uma estrutura hierárquica com 3 dropdowns temáticos, melhorando a usabilidade e navegação no desktop.
 
-## ⚙️ Scripts Disponíveis
+**Funcionalidades implementadas**:
+- **3 Dropdowns temáticos** (desktop >= 1024px):
+  - **A Vitral**: Quem Somos, No Que Cremos
+  - **A Jornada**: Jornada & Trilha de Novos, Grande Banquete
+  - **Vida Comunitária**: Encontros & PGs, Crianças & Família, Causas & Cidade
+- **CTA Destacado**: Botão "Visite-nos" à direita com estilo `btn btn-primary`
+- **Link direto**: Início e Contribuir
+- **Acessibilidade**: `aria-expanded`, `aria-haspopup="true"`, `aria-current="page"`
+- **Navegação por teclado**: Enter/Space para abrir dropdowns, Escape para fechar
+- **Mobile**: Hambúrguer e drawer laterais inalterados
 
-```bash
-# Verificar consistência do site
-./scripts/verify.sh
+**Commits relevantes**:
+- `f192d04`: feat(menu): dropdowns temáticos desktop com CTA Visite-nos
+- `35e7644`: feat(menu): texto dropdown em uma linha (white-space nowrap)
+- `c4660ff`: implementa pagina /links (linkbio) nativa com expansao limpa e design pílula
+- `3195ef1`: DESIGN.md v1.0 — Design System completo do projeto
 
-# Setup de hook local (não versionado)
-./scripts/setup.sh
-```
+**Artefatos relacionados**:
+- `links.html` — página linkbio
+- `css/estilo.css` — estilos desktop dropdowns
+- `js/menu.js` — lógica dropdowns e menu mobile
+- `DESIGN.md` — Design System v1.1
+- `docs/adr/0003-menu-desktop-dropdowns.md` — decisão arquitetural
+
+**Validação**:
+- `./scripts/verify.sh` → TODAS AS VERIFICACOES PASSARAM
+- HTML balanceado, sem erros de links internos, og:image presente
+
+**Branch**: `homologacao` (GitHub Pages)
+**Versão**: v3.1.0
 
 ---
 
@@ -225,54 +235,3 @@ d541f2b ícone site, texto grupo WhatsApp, botão Spotify
 ---
 
 *Atualizado em: 2024-12-09*
-
-
-
-## 🔗 Seção Linkbio
-
-Esta seção documenta a página `/links` implementada como substituição nativa do Hopp.bio.
-
-**Objetivo**: Página de links nativa, substituindo o serviço externo Hopp.bio, com foco em conversão rápida e identidade visual Marca Nova.
-
-**Funcionalidades implementadas**:
-- Acordeão nativo (`<details name="linkbio-items">`) — apenas 1 aberto por vez
-- Botão "Copiar PIX" com feedback visual (Clipboard API + fallback)
-- Ícones sociais: Instagram, YouTube, Site
-- Seção WhatsApp última da página
-- Botão Spotify com URL direta
-- Expansão limpa (sem moldura ao abrir)
-- Botão "Copiar PIX" nas seções Como Contribuir e Campanha Terrenos
-
-**Commits relevantes**:
-- `5989fc2`: add implementation log and 32px icon
-- `c4c0285`: ícone site via arquivo internet.png
-- `e8f8f7f`: Spotify text simplified
-- `4c310bd`: icone site com contornos pretos reais
-- `bbb4bbc`: seção WhatsApp última, reordena navegação
-- `e8f8f7f`: Spotify text simplified
-- `c4660ff`: implementa pagina /links (linkbio) nativa com expansao limpa e design pílula
-
-**Artefatos relacionados**:
-- `links.html` — página final
-- `css/links.css` — estilos isolados
-- `assets/logos/icone-site.png` — ícone site
-- `DESIGN.md` — Design System v1.0
-- `docs/adr/0001-links-page-on-site.md` — decisão arquitetural
-- `docs/adr/0002-implementacao-linkbio-nativa.md` — implementação detalhada
-- `CONTEXT.md` — glossário atualizado
-- `scripts/verify.sh` — validação estendida
-
-**Validação**:
-- `./scripts/verify.sh` → TODAS AS VERIFICACOES PASSARAM
-- HTML balanceado, sem erros de links internos, og:image presente
-
-**Branch**: `homologacao` (GitHub Pages)
-**Versão**: v3.0.1
-
----
-
----
-
-## 📋 Sumário
-
-(continua...)
