@@ -1,8 +1,6 @@
 # Comunidade Vitral — Site Estático
 
-> Novo site estático da **Comunidade Vitral** (Igreja Presbiteriana Independente Vitral), em substituição ao site em Wix. Todo o site — HOME, subpáginas e 404 — usa a identidade **"Marca Nova"** (verde petróleo/verde acinzentado e Montserrat), com o emblema oficial da marca no hero e a tira de 4 cores no rodapé.
-
----
+> Novo site estático da **Comunidade Vitral** (Igreja Presbiteriana Independente Vitral), em substituição ao site Wix. Todo o site — HOME, subpáginas e 404 — usa a identidade **"Marca Nova"** (verde petróleo/verde acinzentado e Montserrat), com o emblema oficial da marca no hero e a tira de 4 cores no rodapé.
 
 ## 📋 Sumário
 
@@ -66,7 +64,7 @@ A identidade visual "Marca Nova" é aplicada uniformemente em todas as páginas,
 ├── docs/
 │   ├── conteudo/                 # fonte da verdade do conteúdo
 │   │   ├── homepage.md           # conteúdo da HOME
-│   │   └── novo/                 # demais páginas (markdown)
+│   │   └── demais páginas (markdown)
 │   ├── agents/                   # configurações de habilidades de agente (Matt Pocock)
 │   ├── specs/                    # especificações spec-driven
 │   │   ├── config.yaml
@@ -99,7 +97,7 @@ Não é necessário instalar dependências ou rodar um servidor de desenvolvimen
 ./scripts/verify.sh
 ```
 
-Se quiser que o gate rode automaticamente, instale o hook local (não versionado) com:
+Se quiser que o hook rode automaticamente, instale o hook local (não versionado) com:
 
 ```bash
 ./scripts/setup.sh
@@ -150,3 +148,79 @@ Este projeto está licenciado sob a [Licença MIT](LICENSE) – veja o arquivo `
 ---
 
 *Atualizado em: $(date '+%Y-%m-%d')*
+
+---
+
+## 🗂️ Log de Implementações do Linkbio
+
+- **Versão**: v3.0.1
+- **Data**: Dez/2024
+- **Implementado por**: Agente Matt Pocock
+- **Descrição**: Página `/links.html` nativa com acordeão nativo, botão Copiar PIX, ícones Marca Nova, seção WhatsApp última, reordenação de navegação e ícone site via arquivo `internet.png`.
+- **Commits relevantes**:
+  - `c4c0285`: ícone site via arquivo internet.png
+  - `e8f8f7f`: Spotify text simplified
+  - `4c310bd`: icone site com contornos pretos reais
+  - `bbb4bbc`: seção WhatsApp última, reordena navegação
+  - `647949a`: titulo Torre de Oração e botão atualizados
+  - `d541f2b`: ícone site, texto grupo WhatsApp, botão Spotify
+  - `3195ef1`: DESIGN.md v1.0 — Design System completo do projeto
+
+---
+
+## 🗂️ Histórico de Commits Recentes
+
+| Commit | Assunto |
+|--------|---------|
+| `5989fc2` | docs: add implementation log and 32px icon |
+| `c4c0285` | feat(linkbio): ícone site via arquivo internet.png |
+| `e8f8f7f` | feat(linkbutton): Spotify text simplified |
+| `4c310bd` | feat(linkbio): icone site com contornos pretos reais |
+| `badcfb9` | feat(linkbio): icone site com contornos pretos |
+| `647949a` | feat(linkbio): titulo Torre de Oração e botão atualizados |
+| `d541f2b` | ícone site, texto grupo WhatsApp, botão Spotify |
+| `c4660ff` | feat: implementa pagina /links (linkbio) nativa com expansao limpa e design pílula |
+
+---
+
+## 🗂️ Histórico de Commits (Visualização)
+
+```
+5989fc2 feat(linkbio): add implementation log and 32px icon
+c4c0285 feat(linkbio): ícone site via arquivo internet.png
+e8f8f7f feat(linkbutton): Spotify text simplified
+4c310bd feat(linkbio): icone site com contornos pretos reais
+badcfb9 feat(linkbio): icone site com contornos pretos
+647949a feat(linkbio): titulo Torre de Oração e botão atualizados
+d541f2b ícone site, texto grupo WhatsApp, botão Spotify
+3195ef1 docs: cria DESIGN.md v1.0 — Design System completo do projeto
+```
+
+---
+
+## ⚙️ Scripts Disponíveis
+
+```bash
+# Verificar consistência do site
+./scripts/verify.sh
+
+# Setup de hook local (não versionado)
+./scripts/setup.sh
+```
+
+---
+
+## 📞 Contato
+
+- **E-mail**: contato@comunidadevitral.com.br
+- **WhatsApp**: https://wa.me/5517996195302
+- **Endereço**: Rua Armando Cazari, 397 - Residencial e Empresarial Áscolo Martin, São José do Rio Preto - SP - CEP 15063-176
+- **Redes sociais**:
+  - Instagram: @comunidadevitral
+  - YouTube: Canal Comunidade Vitral
+  - Facebook: Comunidade Vitral
+  - Spotify: show/1prjsrcxPho9otrP1VUWT4
+
+---
+
+*Atualizado em: 2024-12-09*
