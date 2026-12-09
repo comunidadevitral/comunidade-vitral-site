@@ -22,6 +22,7 @@ PY
 echo "== aria-current por pagina =="
 for f in *.html; do
   [ "$f" = "404.html" ] && continue
+  [ "$f" = "links.html" ] && continue
   c=$(grep -c 'aria-current="page"' "$f")
   [ "$c" -ne 1 ] && { echo "  $f: aria-current=$c (esperado 1)"; fail=1; }
 done
@@ -68,6 +69,37 @@ for f in sorted(glob.glob("*.html")):
     if p.stack: ok=False; print("  desbalanceado:", f, p.stack)
 print("  ok" if ok else "  falhas")
 sys.exit(0 if ok else 1)
+PY
+[ $? -ne 0 ] && fail=1
+
+echo "== Página de links (links.html) =="
+python3 - <<'PY'
+import re, sys
+s=open('links.html',encoding='utf-8').read()
+bad=[]
+first=re.search(r'href="(https://wa\.me/5517996195302)"', s)
+if not first: bad.append('CTA principal WhatsApp institucional ausente')
+for needle,label in [
+  ('chat.whatsapp.com/LKjOLvdJG2nCbeMpgcqyQp','grupo WhatsApp'),
+  ('whatsapp.com/channel/0029VaDcpgg9sBI4RrOepp1C','canal WhatsApp'),
+  ('Vida devocional diária','seção devocionais'),
+  ('terreno@comunidadevitral.com.br','PIX Campanha Terrenos'),
+  ('Torre de Oração','card Torre de Oração'),
+]:
+    if needle not in s: bad.append(f'ausente: {label}')
+# Torre de Oração é só texto: nenhum link dentro do seu card informativo
+card=re.search(r'Torre de Oração.*?<div class="info-card">(.*?)</div>', s, re.S)
+if card and '<a ' in card.group(1): bad.append('Torre de Oração não deve ter links')
+# Sem formulários de eventos nem Facebook na v1
+for needle,label in [('forms.gle','formulário de evento'),('docs.google.com/forms','formulário Google'),('eklesiaonline','Eklesia'),('facebook.com','Facebook')]:
+    if needle in s: bad.append(f'não deve conter: {label}')
+# Nenhuma outra página pode linkar para links.html (acesso isolado por URL/QR Code)
+import glob
+for f in glob.glob('*.html'):
+    if f=='links.html': continue
+    if 'links.html' in open(f,encoding='utf-8').read(): bad.append(f'{f} linka para links.html (deve ser isolado)')
+print('  ', bad if bad else 'ok')
+sys.exit(1 if bad else 0)
 PY
 [ $? -ne 0 ] && fail=1
 
