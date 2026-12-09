@@ -225,3 +225,54 @@ d541f2b ícone site, texto grupo WhatsApp, botão Spotify
 ---
 
 *Atualizado em: 2024-12-09*
+
+
+
+## 🔗 Seção Linkbio
+
+Esta seção documenta a página `/links` implementada como substituição nativa do Hopp.bio.
+
+**Objetivo**: Página de links nativa, substituindo o serviço externo Hopp.bio, com foco em conversão rápida e identidade visual Marca Nova.
+
+**Funcionalidades implementadas**:
+- Acordeão nativo (`<details name="linkbio-items">`) — apenas 1 aberto por vez
+- Botão "Copiar PIX" com feedback visual (Clipboard API + fallback)
+- Ícones sociais: Instagram, YouTube, Site
+- Seção WhatsApp última da página
+- Botão Spotify com URL direta
+- Expansão limpa (sem moldura ao abrir)
+- Botão "Copiar PIX" nas seções Como Contribuir e Campanha Terrenos
+
+**Commits relevantes**:
+- `5989fc2`: add implementation log and 32px icon
+- `c4c0285`: ícone site via arquivo internet.png
+- `e8f8f7f`: Spotify text simplified
+- `4c310bd`: icone site com contornos pretos reais
+- `bbb4bbc`: seção WhatsApp última, reordena navegação
+- `e8f8f7f`: Spotify text simplified
+- `c4660ff`: implementa pagina /links (linkbio) nativa com expansao limpa e design pílula
+
+**Artefatos relacionados**:
+- `links.html` — página final
+- `css/links.css` — estilos isolados
+- `assets/logos/icone-site.png` — ícone site
+- `DESIGN.md` — Design System v1.0
+- `docs/adr/0001-links-page-on-site.md` — decisão arquitetural
+- `docs/adr/0002-implementacao-linkbio-nativa.md` — implementação detalhada
+- `CONTEXT.md` — glossário atualizado
+- `scripts/verify.sh` — validação estendida
+
+**Validação**:
+- `./scripts/verify.sh` → TODAS AS VERIFICACOES PASSARAM
+- HTML balanceado, sem erros de links internos, og:image presente
+
+**Branch**: `homologacao` (GitHub Pages)
+**Versão**: v3.0.1
+
+---
+
+---
+
+## 📋 Sumário
+
+(continua...)
