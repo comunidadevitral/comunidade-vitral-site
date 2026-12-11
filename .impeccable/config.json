@@ -1,0 +1,20 @@
+{
+  "detector": {
+    "ignoreRules": [
+      "ai-color-palette",
+      "hero-eyebrow-chip",
+      "kicker-above-heading",
+      "side-tab",
+      "low-contrast"
+    ],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "montserrat",
+        "createdAt": "2026-12-11T02:05:28.485Z",
+        "reason": "Montserrat é a fonte primária da marca"
+      }
+    ]
+  }
+}

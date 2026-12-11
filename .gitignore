@@ -3,4 +3,12 @@ Thumbs.db
 *.log
 node_modules/
 .superpowers/
-.impeccable/
+.impeccable/*
+!.impeccable/config.json
+
+# Instalação do Impeccable (não versionada; ver docs/agents/impeccable-setup.md)
+.claude/
+.agents/
+.codex/
+.pi/
+.claude/settings.local.json

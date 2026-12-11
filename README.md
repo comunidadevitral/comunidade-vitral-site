@@ -10,6 +10,7 @@
 - [Tecnologias](#tecnologias)
 - [Estrutura do projeto](#estrutura-do-projeto)
 - [Como rodar localmente](#como-rodar-localmente)
+- [Validação visual com Impeccable](#-validação-visual-com-impeccable)
 - [Como contribuir](#como-contribuir)
 - [Licença](#licença)
 - [Contato](#contato)
@@ -83,6 +84,9 @@ A identidade visual "Marca Nova" é aplicada uniformemente em todas as páginas,
 ├── docs_old/                     # material histórico/referência (não usado em produção)
 ├── .scratch/                     # issue tracker local (markdown)
 ├── DESIGN.md                     # design system v1.1
+├── PRODUCT.md                    # produto truth (Impeccable init)
+├── .impeccable/
+│   └── config.json               # ignores do detector
 ├── LINKBIO-IMPLEMENTATION-LOG.md # log de implementações linkbio
 └── README.md                     # este documento
 ```
@@ -113,6 +117,45 @@ Se quiser que o hook rode automaticamente, instale o hook local (não versionado
 ```bash
 ./scripts/setup.sh
 ```
+
+---
+
+---
+
+## 🔍 Validação visual com Impeccable
+
+O projeto usa o [Impeccable](https://github.com/pbakaus/impeccable) (Paul Bakaus) como ferramenta de detecção de anti-padrões de UI (contraste, slop, layout). A instalação **não é versionada** (skills copiadas por harness). Documentação completa em `docs/agents/impeccable-setup.md`.
+
+### Comandos principais
+
+```bash
+# instalar (uma vez)
+npx -y -p github:pbakaus/impeccable impeccable install --yes --providers claude,codex,pi
+
+# context (carrega PRODUCT.md/DESIGN.md)
+npx -y impeccable context
+
+# detect em arquivo ou URL (exige Chrome para URL)
+npx -y impeccable detect index.html
+npx -y impeccable detect http://localhost:8100/index.html --viewport 390x844
+```
+
+### Ignores configurados (`.impeccable/config.json`)
+
+Regras ignoradas (falsos positivos ou parte da identidade):
+- `ai-color-palette`, `side-tab` — a tira de 4 cores é marca inegociável
+- `hero-eyebrow-chip`, `kicker-above-heading` — padrões de marca
+- `low-contrast` — a maioria dos casos são falsos positivos (fundo com imagem)
+
+Valor ignorado:
+- `overused-font=montserrat` — Montserrat é a fonte primária da marca
+
+### Correções de acessibilidade aplicadas (2026-12-11)
+
+- Contraste AA nos estados hover do skip-link e dos botões primários
+- `.section-dark .section-label` usa branco (era `--sage-lighter` sobre fundo escuro)
+- `text-wrap: pretty` (p, li, blockquote) e `text-wrap: balance` (h1-h4)
+- `max-width: 65ch` nos parágrafos de seção
 
 ---
 

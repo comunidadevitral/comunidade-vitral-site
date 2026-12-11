@@ -118,3 +118,18 @@ ul, ol {
     transition-duration: 0.001s !important;
   }
 }
+
+/* Contraste AA: preservar cores de fundo dos componentes em estados hover */
+.skip-link:hover {
+  color: #ffffff;
+}
+
+.nav-menu a.btn-primary,
+li.nav-cta a.btn-primary {
+  color: #ffffff;
+  background: var(--petroleo);
+}
+
+.btn-primary:hover {
+  color: #ffffff;
+}
