@@ -108,7 +108,7 @@ python3 - <<'PY'
 import re, glob, json, sys
 import xml.etree.ElementTree as ET
 bad=[]
-BASE="https://ismaelmmachado.github.io/comunidadevitral/"
+BASE="https://comunidadevitral.github.io/comunidade-vitral-site/"
 PAGES=[f for f in sorted(glob.glob("*.html")) if f not in ("404.html",)]
 for f in PAGES:
     s=open(f,encoding='utf-8').read()

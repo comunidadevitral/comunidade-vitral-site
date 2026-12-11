@@ -12,7 +12,8 @@ Guia de convenções e contexto para agentes que trabalham neste repositório.
 ## Projeto
 
 Novo site estático da Comunidade Vitral (IPIB São José do Rio Preto), em substituição ao site Wix.
-Publicado via GitHub Pages: `https://ismaelmmachado.github.io/comunidadevitral/`
+Repositório oficial: `https://github.com/comunidadevitral/comunidade-vitral-site` (`comunidadevitral/comunidade-vitral-site`) — remote `origin`.
+Publicado via GitHub Pages: `https://comunidadevitral.github.io/comunidade-vitral-site/`
 
 ### Stack
 - **HTML5 + CSS puro** — sem build step, zero dependências de runtime.
@@ -44,7 +45,7 @@ Publicado via GitHub Pages: `https://ismaelmmachado.github.io/comunidadevitral/`
 
 - GitHub Pages serve a raiz (`/`) da branch **`homologacao`**.
 - Sem build step: `git push origin homologacao` publica o conteúdo commitado.
-- Verificação: `gh api repos/ismaelmmachado/comunidadevitral/pages` → `status: built`.
+- Verificação: `gh api repos/comunidadevitral/comunidade-vitral-site/pages` → `status: built`.
 
 ## Convenções
 

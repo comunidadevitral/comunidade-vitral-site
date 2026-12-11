@@ -5,7 +5,7 @@
 - **content source**: The authoritative markdown files used for site content. Located in `docs/conteudo/novo/` for all pages except the Home page, which is sourced from `docs/conteudo/homepage.md`. (Decision: adopted per AGENTS.md; legacy root files moved to `docs_old/`.)
 - **legacy archive**: Directory `docs_old/` containing markdown files and directories that are no longer used for the live site but retained for reference. Includes former `docs/conteudo/` root files (except homepage), `docs/propostas/`, `docs/openspec-legado/`, and `docs/raw/`.
 - **design system**: The visual identity "Marca Nova" defined in `docs/specs/marca-nova.md` and implemented via CSS tokens in `css/tokens.css`.
-- **deployment branch**: The Git branch `homologacao` whose root is served by GitHub Pages at `https://ismaelmmachado.github.io/comunidadevitral/`. The `main` branch is used only for explicit deploys.
+- **deployment branch**: The Git branch `homologacao` whose root is served by GitHub Pages at `https://comunidadevitral.github.io/comunidade-vitral-site/`. The `main` branch is used only for explicit deploys.
 - **salva**: Colloquial term meaning "commit and push to the `homologacao` branch".
 - **salva em main**: Explicitly commit and push to the `main` branch for deploy.
 - **página de links (linkbio)**: Operational link-in-bio page served from the site itself at `/links`, distinct from the institutional pages. Its focus is quick action (WhatsApp, subscription, daily devotion, giving) rather than presentation. Source of truth after migration is the site; the former Hopp page is retired.

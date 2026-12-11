@@ -3,7 +3,7 @@ schema: spec-driven
 context: |
   Site estático da Comunidade Vitral (Igreja Presbiteriana Independente Vitral), da IPIB, em São José do Rio Preto/SP.
   Stack: HTML5 + CSS puro, sem build step e sem dependências de runtime. JS mínimo (js/menu.js).
-  Publicação: GitHub Pages serve a raiz da branch homologacao (subpath /comunidadevitral/); main só em deploy explícito.
+  Publicação: GitHub Pages serve a raiz da branch homologacao (subpath /comunidade-vitral-site/); main só em deploy explícito.
   Arquitetura atual: 9 páginas de conteúdo + 404 (index, quem-somos, no-que-cremos, jornada,
   encontros-e-pgs, grande-banquete, criancas-e-familia, causas-e-cidade, contato).
   Fonte da verdade do conteúdo: docs/conteudo/novo/*.md; a Home em docs/conteudo/homepage.md.

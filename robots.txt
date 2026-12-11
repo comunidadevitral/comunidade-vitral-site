@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ismaelmmachado.github.io/comunidadevitral/sitemap.xml
+Sitemap: https://comunidadevitral.github.io/comunidade-vitral-site/sitemap.xml

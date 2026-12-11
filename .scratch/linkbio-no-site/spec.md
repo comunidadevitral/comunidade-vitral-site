@@ -68,7 +68,7 @@ Criar a página de links como página estática do próprio repositório em `/li
 - And o acesso ocorre somente pela URL divulgada externamente (QR Code, bio das redes)
 
 ### Cenário: Funciona no subpath e no domínio próprio
-- Given `/links` publicado no GitHub Pages sob `/comunidadevitral/`
+- Given `/links` publicado no GitHub Pages sob `/comunidade-vitral-site/`
 - When todos os caminhos internos e imagens são relativos
 - Then a página renderiza, o emblema carrega e nenhum caminho absoluto quebra ao migrar para `comunidadevitral.com.br`
 

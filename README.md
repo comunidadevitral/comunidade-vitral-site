@@ -22,7 +22,7 @@
 Este repositório contém o código-fonte do site oficial da Comunidade Vitral, um projeto **estático** (HTML5 + CSS puro, sem build step) publicado via **GitHub Pages** (branch `homologacao`).  
 A identidade visual "Marca Nova" é aplicada uniformemente em todas as páginas, garantindo consistência e acessibilidade (WCAG 2.1 AA).
 
-**URL pública**: https://ismaelmmachado.github.io/comunidadevitral/  
+**URL pública**: https://comunidadevitral.github.io/comunidade-vitral-site/  
 **Versão atual**: v3.1.0  
 **Branch de trabalho**: `homologacao`  
 **Branch de produção**: `main` (atualizada via push de `homologacao`)

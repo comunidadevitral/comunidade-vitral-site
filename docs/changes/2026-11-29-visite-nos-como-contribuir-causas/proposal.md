@@ -34,4 +34,4 @@ Três ajustes de conteúdo e navegação alinham o site à realidade atual da co
 - Arquivos criados: `como-contribuir.html`, `docs/conteudo/novo/como_contribuir.md`, artefatos OpenSpec deste change.
 - Arquivos modificados: nav nas 10 páginas HTML existentes (9 + 404), `css/estilo.css` (breakpoint do drawer), 7 arquivos com a tira de 4 cores corrigida, `sitemap.xml`, `docs/conteudo/novo/cidade.md`, `docs/specs/site-estatico-vitral.md`.
 - Sem mudanças de stack, dependências ou build. CSS reutiliza tokens/componentes existentes (Marca Nova); JS intocado.
-- Publicação: GitHub Pages via branch homologacao (subpath `/comunidadevitral/`).
+- Publicação: GitHub Pages via branch homologacao (subpath `/comunidade-vitral-site/`).

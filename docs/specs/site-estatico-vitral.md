@@ -2,7 +2,7 @@
 
 ## Purpose
 
-O site estático da Comunidade Vitral apresenta o conteúdo institucional da igreja em uma arquitetura de 9 páginas + 404, no design "Marca Nova" (verde petróleo/verde acinzentado, Montserrat), preservando fielmente os textos e dados institucionais, e é publicado via GitHub Pages (subpath `/comunidadevitral/`, branch `homologacao`).
+O site estático da Comunidade Vitral apresenta o conteúdo institucional da igreja em uma arquitetura de 9 páginas + 404, no design "Marca Nova" (verde petróleo/verde acinzentado, Montserrat), preservando fielmente os textos e dados institucionais, e é publicado via GitHub Pages (subpath `/comunidade-vitral-site/`, branch `homologacao`).
 
 ## Requirements
 
