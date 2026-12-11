@@ -103,6 +103,64 @@ sys.exit(1 if bad else 0)
 PY
 [ $? -ne 0 ] && fail=1
 
+echo "== SEO: metadados por pagina =="
+python3 - <<'PY'
+import re, glob, json, sys
+import xml.etree.ElementTree as ET
+bad=[]
+BASE="https://ismaelmmachado.github.io/comunidadevitral/"
+PAGES=[f for f in sorted(glob.glob("*.html")) if f not in ("404.html",)]
+for f in PAGES:
+    s=open(f,encoding='utf-8').read()
+    head=s.split("</head>")[0] if "</head>" in s else s
+    def meta(pat):
+        m=re.search(pat,head,re.I|re.S)
+        return m.group(1).strip() if m else None
+    title=(re.search(r"<title>(.*?)</title>",head,re.I|re.S) or [None,""])[1].strip()
+    if not title: bad.append(f"{f}: title ausente")
+    if not meta(r'<meta[^>]+name=["\']description["\'][^>]+content=["\']([^"\']*)') and not meta(r'<meta[^>]+content=["\']([^"\']*)["\'][^>]+name=["\']description'): bad.append(f"{f}: meta description ausente")
+    for tag in ("og:title","og:description","og:image","og:type","og:url"):
+        v2=meta(rf'property=["\']{tag}["\'][^>]+content=["\']([^"\']*)')
+        if not v2: bad.append(f"{f}: {tag} ausente")
+        elif tag in ("og:image",) and not v2.startswith(BASE): bad.append(f"{f}: {tag} nao e URL absoluta da base")
+    for tag in ("twitter:card","twitter:title","twitter:description","twitter:image"):
+        v2=meta(rf'name=["\']{tag}["\'][^>]+content=["\']([^"\']*)')
+        if not v2: bad.append(f"{f}: {tag} ausente")
+    if 'lang="pt-BR"' not in s: bad.append(f"{f}: lang != pt-BR")
+    for i,blk in enumerate(re.findall(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', s, re.S)):
+        try: json.loads(blk.strip())
+        except Exception: bad.append(f"{f}: JSON-LD #{i+1} invalido")
+    for m in re.finditer(r'<img[^>]*>', s):
+        if 'width=' not in m.group(0) or 'height=' not in m.group(0): bad.append(f"{f}: img sem width/height: {m.group(0)[:60]}")
+        if 'loading=' not in m.group(0): bad.append(f"{f}: img sem loading: {m.group(0)[:60]}")
+# 404: OG/Twitter obrigatorios, canonical proibido, noindex obrigatório
+s=open('404.html',encoding='utf-8').read(); head=s.split("</head>")[0]
+for tag in ("og:title","og:description","og:image","og:type","og:url"):
+    if not re.search(rf'property=["\']{tag}["\']',head,re.I): bad.append(f"404.html: {tag} ausente")
+for tag in ("twitter:card","twitter:title","twitter:description","twitter:image"):
+    if not re.search(rf'name=["\']{tag}["\']',head,re.I): bad.append(f"404.html: {tag} ausente")
+if 'rel="canonical"' in head: bad.append("404.html: canonical nao deve existir")
+if 'noindex' not in head: bad.append("404.html: noindex ausente")
+# sitemap
+try:
+    root=ET.parse('sitemap.xml').getroot(); ns={'sm':'http://www.sitemaps.org/schemas/sitemap/0.9'}
+    locs=[]
+    for u in root.findall('sm:url',ns):
+        loc=u.find('sm:loc',ns); locs.append(loc.text if loc is not None else '')
+        for el in ('lastmod','changefreq','priority'):
+            if u.find(f'sm:{el}',ns) is None or not (u.find(f'sm:{el}',ns).text): bad.append(f"sitemap: {locs[-1]} sem {el}")
+    for extra in ('404.html','links.html'):
+        if any(extra in l for l in locs): bad.append(f"sitemap: {extra} nao deve estar no sitemap")
+    expected={BASE+ ('' if f=='index.html' else f) for f in PAGES if f!='links.html'}
+    missing=expected-set(locs)
+    if missing: bad.append(f"sitemap: URLs ausentes: {sorted(missing)}")
+except Exception as e:
+    bad.append(f"sitemap invalido: {e}")
+print("  ", bad if bad else "ok")
+sys.exit(1 if bad else 0)
+PY
+[ $? -ne 0 ] && fail=1
+
 echo "== Resumo =="
 if [ $fail -eq 0 ]; then echo "  TODAS AS VERIFICACOES PASSARAM"; else echo "  HA APONTAMENTOS"; fi
 exit $fail

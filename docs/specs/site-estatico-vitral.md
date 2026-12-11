@@ -100,7 +100,7 @@ A página `causas-e-cidade.html` DEVE (MUST) comunicar o modo de servir da Vitra
 
 ### Requirement: SEO e metadados por página
 
-Cada página DEVE (MUST) ter `<title>`, `<meta name="description">`, URL canônica, Open Graph (og:title, og:description, og:image, og:type, og:url), `twitter:card` e o idioma `lang="pt-BR"`. O site DEVE (MUST) incluir `sitemap.xml` (com as 9 URLs de conteúdo), `robots.txt`, `favicon.svg`, `assets/og-image.png` (1200x630) e, na HOME, o schema.org JSON-LD `Church` com `address`, `telephone` e `email`.
+Cada página de conteúdo DEVE (MUST) ter `<title>`, `<meta name="description">`, URL canônica, Open Graph (og:title, og:description, og:image, og:type, og:url), Twitter Cards completas (`twitter:card`, `twitter:title`, `twitter:description`, `twitter:image` espelhando os OG) e o idioma `lang="pt-BR"`. A página 404 DEVE (MUST) ter OG/Twitter completos (og:url = home), sem canonical, com `noindex`. O site DEVE (MUST) incluir `sitemap.xml` (com as URLs canônicas de conteúdo, cada uma com `lastmod`, `changefreq` e `priority`; 404 e links fora), `robots.txt`, `favicon.svg`, `assets/og-image.png` (1200x630) e, na HOME, o schema.org JSON-LD `Church` com `address`, `telephone` e `email`. `scripts/verify.sh` DEVE (MUST) validar esses itens e falhar em regressão.
 
 #### Scenario: Inspecionar metadados da HOME
 - **WHEN** o usuário inspeciona o `<head>` da página inicial
