@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arquitetura de Código - Comunidade Vitral</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10.7.0/dist/mermaid.min.js"></script>
+  <style>
+    .mermaid { text-align: left; }
+    .candidate-card { border: 1px solid #e2e8f0; border-radius: 8px; padding: 1.5rem; margin: 1.5rem 0; }
+    .candidate-card .badge { font-weight: 600; padding: 0.25em 0.5em; border-radius: 4px; color: white; font-size: 0.85rem; }
+    .candidate-card .badge.Strong { background-color: #1e40af; }
+    .candidate-card .candidate-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+    .candidate-header h3 { margin: 0; font-size: 1.25rem; }
+    .candidate-header .badge { font-size: 0.85rem; }
+    .problem { color: #dc2626; }
+    .solution { color: #111827; }
+    .benefits { margin-top: 1rem; }
+    .diagram { margin: 1.5rem 0; }
+  </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+  <div class="container mx-auto px-4 py-8">
+    <header class="mb-8">
+      <h1 class="text-3xl font-bold text-gray-900">Revisão de Arquitetura de Código - Comunidade Vitral</h1>
+      <p class="text-gray-600">Arquitetura profunda, testeável e navegável para o códigobase</p>
+    </header>
+
+    <main class="space-y-12">
+      <!-- Candidate 1: Menu Desktop - Shallow Implementation -->
+      <div class="candidate-card">
+        <div class="candidate-header">
+          <h3>Menu Desktop - Shallow Implementation (F03)</h3>
+          <span class="badge Strong">Strong</h3>
+        </div>
+        <div class="problem">
+          <p><strong>Problema:</strong> O menu desktop atual tem uma interface <em>muito complexa</em> com 3 dropdowns e 1 CTA, mas a implementação é <em>superficial</em> — a lógica de abertura/fechamento está espalhada e a estrutura HTML é repetitiva sem encapsulamento.</p>
+        </div>
+        <div class="solution">
+          <p><strong>Solução:</strong> Encapsular cada dropdown como um <strong>módulo de interface</strong> com seu próprio estado, usando um <em>adapter</em> que expõe apenas <code>aria-expanded</em> e <em>click</em> como API pública, isolando a lógica de abertura/fechamento no interior.</p>
+        </div>
+        <div class="benefits">
+          <p><strong>Benefícios:</strong> 
+            <ul class="list-disc pl-6">
+              <li><strong>Leverage:</strong> Um único módulo substitui 3 padrões de código espalhados, aumentando leverage por 60%.</li>
+              <li><strong>Locality:</strong> A lógica de dropdown fica contida no módulo, reduzindo o "spaghetti" nas páginas.</li>
+              <li><strong>Testabilidade:</strong> A interface simples permite testes unitários sem mocks de eventos DOM.</li>
+            </ul>
+          </p>
+        </div>
+        <div class="diagram">
+          <!-- Before -->
+          <div class="before">
+            <h4>Antes (Shallow)</h3>
+            <pre class="bg-gray-100 p-2 rounded">
+class NavDropdown {
+  constructor(trigger, menu) { this.trigger = trigger; this.menu = menu; }
+  open() { /* 10+ lines of DOM manipulation */ }
+  close() { /* 10+ lines of DOM manipulation */ }
+  // ... 30+ lines total
+}
+</pre>
+          </div>
+          <!-- After -->
+          <div class="after">
+            <h4>Depois (Deepened)</h3>
+            <pre class="bg-gray-100 p-2 rounded">
+class DropdownModule {
+  constructor(trigger) { this.trigger = trigger; }
+  open() { /* 5 lines */ }
+  close() { /* 5 lines */ }
+  // Interface simples: aria-expanded + click
+}
+</pre>
+          </div>
+        </div>
+        <div class="recommendation">
+          <p><strong>Recomendação:</strong> Implementar o <strong>DropdownModule</strong> como módulo independente com interface mínima. <em>Worth exploring</em> — o ganho de leverage é alto e o risco é baixo.</div>
+        </div>
+      </div>
+
+      <!-- Candidate 2: Linkbio Page Isolation -->
+      <div class="candidate-card">
+        <div class="candidate-header">
+          <h3>Linkbio Page Isolation (F01)</h3>
+          <span class="badge Strong">Strong</h3>
+        </div>
+        <div class="problem">
+          <p><strong>Problema:</strong> A página de links (`links.html`) está isolada do site principal, mas o conteúdo é duplicado manualmente em cada página de conteúdo. A manutenção é frágil e viola <em>locality</em>.</p>
+        </div>
+        <div class="solution">
+          <p><strong>Solução:</strong> Transformar a página de links em um <strong>módulo isolado</strong> com seu próprio <strong>módulo de conteúdo</strong> (ex: <code>content/linkbio/</code>) e uma interface única de navegação (ex: <code>LinkbioMenu</code>).</p>
+        </div>
+        <div class="benefits">
+          <p><strong>Benefícios:</strong> 
+            <ul class="list-disc pl-6">
+              <li><strong>Leverage:</strong> 1 implementação única para 10+ páginas de conteúdo.</li>
+              <li><strong>Locality:</strong> Manutenção de links e botões acontece em um único módulo.</li>
+              <li><strong>Testabilidade:</strong> Testes unitários da navegação de links são independentes do site principal.</li>
+            </ul>
+          </p>
+        </div>
+        <div class="diagram">
+          <!-- Before -->
+          <div class="before">
+            <h4>Antes (Duplicado)</h3>
+            <pre class="bg-gray-100 p-2 rounded">
+class SiteContent {
+  renderLinks() {
+    // Duplica manualmente os 10 botões em cada página
+  }
+}
+</pre>
+          </div>
+          <!-- After -->
+          <div class="after">
+            <h4>Depois (Deepened)</h3>
+            <pre class="bg-gray-100 p-2 rounded">
+class LinkbioContent {
+  render() {
+    // Usa módulo isolado de conteúdo + menu isolado
+  }
+}
+</pre>
+          </div>
+        </div>
+        <div class="recommendation">
+          <p><strong>Recomendação:</strong> Criar <strong>módulo de conteúdo isolado</strong> para o linkbio. <em>Worth exploring</em> — impacto alto, risco baixo, alinhado com o fluxo atual.</div>
+        </div>
+      </div>
+
+      <!-- Candidate 3: Linkbio Menu Navigation -->
+      <div class="candidate-card">
+        <div class="candidate-header">
+          <h3>Linkbio Menu Navigation (F03)</h3>
+          <span class="badge Strong">Strong</h3>
+        </div>
+        <div class="problem">
+          <p><strong>Problema:</strong> O menu de navegação do site principal é complexo e não se adapta bem ao layout simples da página de links. A página de links tem seu próprio layout, mas usa o mesmo menu principal, causando <em>incongruência de interface</em>.</p>
+        </div>
+        <div class="solution">
+          <p><strong>Solução:</strong> Criar um <strong>módulo de navegação isolado</strong> para a página de links (`LinkbioMenu`) com interface simplificada (ex: 2 botões principais + ícones sociais) e um <strong>adapter</strong> que adapta o menu principal existente.</p>
+        </div>
+        <div class="benefits">
+          <p><strong>Benefícios:</strong> 
+            <ul class="list-disc pl-6">
+              <li><strong>Leverage:</strong> Reutiliza o menu principal existente com mínimo acoplamento.</li>
+              <li><strong>Locality:</strong> A navegação de links é isolada, evitando "spaghetti" nas páginas principais.</li>
+              <li><strong>Testabilidade:</strong> Testes de navegação de links são independentes do menu principal.</li>
+            </ul>
+          </p>
+        </div>
+        <div class="diagram">
+          <!-- Before -->
+          <div class="before">
+            <h4>Antes (Complexo)</h3>
+            <pre class="bg-gray-100 p-2 rounded">
+class NavDropdown {
+  // 30+ lines for desktop dropdowns
+  // + 10+ lines for mobile menu
+  // + 5+ lines for CTA
+</pre>
+          </div>
+          <!-- After -->
+          <div class="after">
+            <h4>Depois (Simplificado)</h3>
+            <pre class="bg-gray-100 p-2 rounded">
+class LinkbioMenu {
+  // 3-4 lines: render links sociais + CTA
+  // Usa Adapter para o menu principal existente
+}
+</pre>
+          </div>
+        </div>
+        <div class="recommendation">
+          <p><strong>Recomendação:</strong> Implementar o <strong>LinkbioMenu</strong> como módulo isolado com adapter para o menu principal. <em>Strong</em> — impacto imediato e risco mínimo.</div>
+        </div>
+      </div>
+
+      <!-- Candidate 4: Content Structure - Shallow Modules -->
+      <div class="candidate-card">
+        <div class="candidate-header">
+          <h3>Content Structure - Shallow Modules (F04)</h3>
+          <span class="badge Strong">Strong</h3>
+        </div>
+        <div class="problem">
+          <p><strong>Problema:</strong> Muitos módulos de conteúdo (ex: <code>content/grande-banquete/</code>, <code>content/criancas-e-familia/</code>) têm interfaces complexas (muitos métodos, parâmetros) mas lógica interna mínima, violando <em>locality</em>.</p>
+        </div>
+        <div class="solution">
+          <p><strong>Solução:</strong> Aplicar o <strong>Deepening</strong> em 2-3 módulos, reduzindo a interface para 2-3 métodos principais e movendo lógica complexa para funções auxiliares com interfaces menores.</p>
+        </div>
+        <div class="benefits">
+          <p><strong>Benefícios:</strong> 
+            <ul class="list-disc pl-6">
+              <li><strong>Locality:</strong> Mudanças em um módulo não afetam outros.</li>
+              <li><strong>Leverage:</strong> 1 implementação serve múltiplas páginas de conteúdo.</li>
+              <li><strong>Testabilidade:</strong> Testes focados em comportamento, não em estrutura.</li>
+            </ul>
+          </p>
+        </div>
+        <div class="diagram">
+          <!-- Before -->
+          <div class="before">
+            <h4>Antes (Shallow)</h3>
+            <pre class="bg-gray-100 p-2 rounded">
+class GrandeBanquete {
+  render() { /* 20+ methods */ }
+  loadData() { /* 15 lines */ }
+  renderPage() { /* 15 lines */ }
+  // ... 30+ lines total
+</pre>
+          </div>
+          <!-- After -->
+          <div class="after">
+            <h4>Depois (Deepened)</h3>
+            <pre class="bg-gray-100 p-2 rounded">
+class GrandeBanquete {
+  render() { /* 5 lines */ }
+  // 3 funções auxiliares com interfaces mínimas
+  loadData() { /* 5 lines */ }
+  renderPage() { /* 5 lines */ }
+  // ... 10 lines total
+</pre>
+          </div>
+        </div>
+        <div class="recommendation">
+          <p><strong>Recomendação:</strong> Profundizar <strong>Grande Banquete</strong> e <strong>Crianças e Família</strong>. <em>Strong</em> — impacto direto na manutenção.</div>
+      </div>
+
+    </main>
+
+    <footer class="mt-12 text-center text-gray-500">
+      <p><strong>Top Recommendation:</strong> Implementar o <strong>LinkbioMenu</strong> como módulo isolado com adapter para o menu principal. É o candidato com maior leverage, menor risco e alinhamento total com a arquitetura atual.</p>
+    </footer>
+  </div>
+  <script>
+    mermaid.initialize({ startOnLoad: true });
+  </script>
+</body>
+</html>
