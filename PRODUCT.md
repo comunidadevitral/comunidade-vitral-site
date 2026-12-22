@@ -21,7 +21,7 @@ Site estático (HTML5 + CSS puros, sem build step), publicado via GitHub Pages a
 ## Capabilities and Constraints
 - 9 páginas de conteúdo na raiz + `404.html`.
 - Identidade visual "Marca Nova" (verde petróleo, verde sálvia, Montserrat) em todo o site; tira de 4 cores é inegociável.
-- Preservar verbatim: textos, telefone 17 99619-5302, e-mail contato@comunidadevitral.com.br, endereço, CNPJ 49.075.286/0001-63, PIX financeiro@comunidadevitral.com.br, banco Itaú Ag 8299.
+- Preservar verbatim: textos, telefone 17 99619-5302, e-mail contato@comunidadevitral.com.br, endereço, CNPJ 50.072.783/0001-97, PIX financeiro@comunidadevitral.com.br, banco Itaú Ag 8299.
 - Botões de WhatsApp usam `https://wa.me/5517996195302`.
 - Manter acessibilidade AA e mobile-first.
 

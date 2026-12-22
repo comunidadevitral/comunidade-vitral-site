@@ -37,7 +37,7 @@ Publicado via GitHub Pages: `https://comunidadevitral.github.io/comunidade-vitra
   `ismaelmmachado/trilha_de_novos` (docs/apostilas/); análise de congruência
   apostila × site em `docs/propostas/congruencia-apostila-v2.2-site.md`.
 - Preservar verbatim: textos, telefone 17 99619-5302, e-mail contato@comunidadevitral.com.br,
-  endereço, CNPJ 49.075.286/0001-63, PIX financeiro@comunidadevitral.com.br, banco Itaú Ag 8299.
+  endereço, CNPJ 50.072.783/0001-97, PIX financeiro@comunidadevitral.com.br, banco Itaú Ag 8299.
 - Botões de WhatsApp usam o número institucional `https://wa.me/5517996195302`.
 - Header e footer são repetidos em cada página HTML — ao alterar, atualizar **todas** as páginas.
 

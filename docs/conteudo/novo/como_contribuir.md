@@ -55,8 +55,8 @@ Nosso desejo é sermos uma comunidade marcada pela seriedade e transparência. S
 O depósito identificado é opcional. Caso necessite, entre em contato com o tesoureiro da Vitral pelo e-mail: financeiro@comunidadevitral.com.br.
 
 ### Nossos Dados
-- Razão Social: Presbitério Rio Preto da Igreja Presbiteriana Independente do Brasil
-- CNPJ: 49.075.286/0001-63
+- Razão Social: IGREJA PRESBITERIANA INDEPENDENTE VITRAL
+- CNPJ: 50.072.783/0001-97
 
 ---
 
